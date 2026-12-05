@@ -14,8 +14,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup MySQL
+        uses: shogo82148/actions-setup-mysql@v1
+      - name: Setup tests
         run: |
-          sudo /etc/init.d/mysql start
           testing/create-database
-          mysql -e 'SHOW DATABASES;' -uroot -proot
-          mysql test_db -e 'SHOW TABLES;' -uroot -proot
+          mysql -e 'SHOW DATABASES;' -uroot
+          mysql test_db -e 'SHOW TABLES;' -uroot
