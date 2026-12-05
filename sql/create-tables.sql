@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS `diffs` (
   `status_user`      VARBINARY(255)   DEFAULT NULL,
   UNIQUE KEY `rev_idx` (`project`, `lang`, `rev_id`),
   KEY `document_idx` (`document_id`),
-  KEY `report_idx` (`report_id`),
+  UNIQUE KEY `report_idx` (`report_id`),
   KEY `page_idx` (`project`, `lang`, `page_namespace`, `page_title`),
   KEY `rev_time_idx` (`project`, `lang`, `rev_timestamp`)
 ) ENGINE = InnoDB, DEFAULT CHARACTER SET = utf8mb4;
