@@ -18,5 +18,5 @@ jobs:
       - name: Setup tests
         run: |
           testing/create-database
-          mysql -e 'SHOW DATABASES;' -uroot -proot
-          mysql test_db -e 'SHOW TABLES;' -uroot -proot
+          mysql -e 'SHOW DATABASES;' -uroot
+          mysql test_db -e 'SHOW TABLES;' -uroot
